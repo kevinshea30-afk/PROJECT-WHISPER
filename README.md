@@ -1,6 +1,6 @@
-# WHISPER v1.0.0
+# WHISPER v1.0.1
 
-[![License: MIT](https://img.shields.io/github/license/kevinshea30-afk/PROJECT-WHISPER)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/kevinshea30-afk/PROJECT-WHISPER)](https://github.com/kevinshea30-afk/PROJECT-WHISPER/releases/latest) ![Platform: ESP32-S3](https://img.shields.io/badge/platform-ESP32--S3-blue) [![CI](https://github.com/kevinshea30-afk/PROJECT-WHISPER/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinshea30-afk/PROJECT-WHISPER/actions/workflows/ci.yml) ![Status: awaiting hardware test](https://img.shields.io/badge/status-v1.0.0%20awaiting%20hardware%20test-yellow)
+[![License: MIT](https://img.shields.io/github/license/kevinshea30-afk/PROJECT-WHISPER)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/kevinshea30-afk/PROJECT-WHISPER)](https://github.com/kevinshea30-afk/PROJECT-WHISPER/releases/latest) ![Platform: ESP32-S3](https://img.shields.io/badge/platform-ESP32--S3-blue) [![CI](https://github.com/kevinshea30-afk/PROJECT-WHISPER/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinshea30-afk/PROJECT-WHISPER/actions/workflows/ci.yml) ![Status: awaiting hardware test](https://img.shields.io/badge/status-v1.0.1%20first%20hardware%20feedback%20applied-yellow)
 
 **Encrypted off-grid LoRa messenger, GPS buddy beacon and SOS beacon** for two (or more) **M5Stack Cardputer-Adv**
 units fitted with the **M5Stack Cap LoRa-1262** or **Cap LoRa868** (SX1262 LoRa + GNSS). No phone, no internet, no
@@ -20,8 +20,10 @@ landmark (Grand Canyon Village), not anyone's location.*
 > SX1262's power amplifier. Whisper transmits within seconds of booting (hello and beacons).
 
 > [!NOTE]
-> v1.0.0 compiles cleanly, passes 41 automated tests (crypto, framing, protocol, NMEA, geo and more) and every screen has
-> been rendered and checked. It has **not been run on real hardware yet**. See [Known limitations](#known-limitations).
+> v1.0.1 compiles cleanly, passes 41 automated tests (crypto, framing, protocol, NMEA, geo and more) and every screen has
+> been rendered and checked. Hardware testing has started: v1.0.0 was flashed on a Cardputer-Adv + Cap LoRa-1262, where it
+> booted but drew the UI in portrait; v1.0.1 fixes that. Radio, GPS, SD and the other features are not confirmed on hardware
+> yet. See [Known limitations](#known-limitations).
 
 ## Contents
 * [Features](#features) · [Hardware](#hardware) · [Install](#install) · [First-time setup](#first-time-setup)
@@ -104,7 +106,7 @@ chmod +x flash.sh && ./flash.sh
 
 | Image | Offset |
 |---|---|
-| `whisper-v1.0.0-merged.bin` (everything; also resets settings) | 0x0 |
+| `whisper-v1.0.1-merged.bin` (everything; also resets settings) | 0x0 |
 | `…-bootloader.bin` / `…-partitions.bin` / `…-boot_app0.bin` / `…-firmware.bin` | 0x0 / 0x8000 / 0xe000 / 0x10000 |
 
 ## First-time setup
@@ -239,8 +241,9 @@ Pinned versions: espressif32 6.9.0 (Arduino core 2.0.17), M5Unified 0.3.1, M5GFX
 The one remaining compiler warning comes from inside RadioLib (a note about USB-CDC debug output) and is harmless.
 
 ## Known limitations
-* **Not yet tested on real hardware.** The PC tests cover the protocol, crypto and parsing logic; the radio driver, GNSS,
-  keyboard mapping, speaker, SD and display glue compile but have not been checked on a device. Expect v1.0.x fixes.
+* **Hardware testing is only beginning.** v1.0.0 booted on a Cardputer-Adv + Cap LoRa-1262 and showed the portrait-display
+  bug fixed in v1.0.1. The radio link, GNSS, keyboard, speaker, SD logging and cap detection still need confirming on
+  devices. Expect further v1.0.x fixes.
 * The self-test checks that the SX1262 answers and measures the noise floor. It can't check the transmit path or the
   antenna; a range test with two units is the real test.
 * The supplied antenna is tuned for 868 MHz; US range will be shorter than in Europe.

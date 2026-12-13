@@ -25,7 +25,7 @@ struct BootLog {
 
 struct UiModel {
   uint32_t nowMs = 0;
-  const char* version = "1.0.0";
+  const char* version = "1.0.1";
   // hardware / self test
   char hostName[20] = "?";
   char capName[24] = "?";

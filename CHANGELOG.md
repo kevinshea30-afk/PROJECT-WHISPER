@@ -3,6 +3,14 @@
 All notable changes to WHISPER are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-13
+### Fixed
+* Display was in portrait on real hardware (reported on a Cardputer-Adv + Cap LoRa-1262): the 240x135 UI appeared rotated
+  90 degrees in a strip on the right side of the screen. v1.0.0 called `M5.Display.setRotation(1)`, following the older
+  M5Cardputer examples, but the pinned M5GFX describes the Cardputer panels as 135x240 with offset_rotation 1, so rotation 0
+  is already landscape. Whisper now selects whichever rotation gives a landscape screen, on the Cardputer-Adv and the
+  original Cardputer alike. Boot log, screens, SOS alarm and backlight use the same framebuffer path, so all are fixed.
+
 ## [1.0.0] - 2026-12-13
 First release. Built and unit-tested; **not yet tested on real hardware**.
 
@@ -26,4 +34,5 @@ First release. Built and unit-tested; **not yet tested on real hardware**.
 * 41 PC unit tests (RFC/NIST crypto vectors, framing, protocol loopback simulations, NMEA, geo, airtime, time/DST, logs).
 * Off-device screenshot renderer, release script, `flash.sh` (Ubuntu) and `flash-via-pi.sh` (remote flashing over SSH).
 
+[1.0.1]: https://github.com/kevinshea30-afk/PROJECT-WHISPER/releases/tag/v1.0.1
 [1.0.0]: https://github.com/kevinshea30-afk/PROJECT-WHISPER/releases/tag/v1.0.0

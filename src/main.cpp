@@ -27,7 +27,7 @@
 #include "wh_time.h"
 
 #ifndef WHISPER_VERSION
-#define WHISPER_VERSION "1.0.0"
+#define WHISPER_VERSION "1.0.1"
 #endif
 
 using namespace wh;
@@ -641,7 +641,12 @@ void setup() {
   setCpuFrequencyMhz(160);  // plenty for this app, lower current than 240 MHz
   auto cfg = M5.config();
   M5Cardputer.begin(cfg, true);
-  M5.Display.setRotation(1);
+  // Landscape. With the pinned M5GFX the Cardputer / Cardputer-Adv panel is described as 135x240 with
+  // offset_rotation 1, so rotation 0 is already landscape and setRotation(1) turns it to portrait (v1.0.0 bug).
+  // Older M5GFX releases and the M5Cardputer examples use setRotation(1) for landscape, so pick whichever
+  // rotation gives a wider-than-tall screen; this works with both library generations.
+  M5.Display.setRotation(0);
+  if (M5.Display.width() < M5.Display.height()) M5.Display.setRotation(1);
   M5.Display.setBrightness(0);
   M5.Display.fillScreen(TFT_BLACK);
 

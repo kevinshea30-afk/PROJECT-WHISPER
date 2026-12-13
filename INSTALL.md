@@ -2,7 +2,7 @@
 
 You need: an **M5Stack Cardputer-Adv** with a **Cap LoRa-1262** or **Cap LoRa868** (antenna attached!), a USB-C
 **data** cable, and the files from the [latest release](https://github.com/kevinshea30-afk/PROJECT-WHISPER/releases/latest):
-`whisper-v1.0.0-merged.bin`, the four separate `.bin` files, `SHA256SUMS`, `flash.sh` and `flash-via-pi.sh`.
+`whisper-v1.0.1-merged.bin`, the four separate `.bin` files, `SHA256SUMS`, `flash.sh` and `flash-via-pi.sh`.
 Put them all in one folder.
 
 > [!WARNING]
@@ -27,7 +27,7 @@ The script:
 3. prints the download-mode steps, waits for you, and finds the new `/dev/ttyACM*` port (Espressif USB ID `303a`);
 4. if your user can't open the port, it offers to add you to the **dialout** group (`sudo usermod -aG dialout $USER`,
    takes effect after logging out and in) and to flash this once with `sudo`;
-5. flashes `whisper-v1.0.0-merged.bin` at `0x0` and resets the board.
+5. flashes `whisper-v1.0.1-merged.bin` at `0x0` and resets the board.
 
 Options: `--port /dev/ttyACM0`, `--keep-settings` (upgrade without losing callsign/key/pairing), `--erase` (wipe all flash first),
 `--yes` (no questions), `--help`.
@@ -58,11 +58,11 @@ Options: `--identity ~/.ssh/key`, `--keep-settings`, `--erase`, `--port /dev/tty
 ## Method C: by hand with esptool (any OS)
 ```bash
 pip install esptool
-esptool.py --chip esp32s3 --port /dev/ttyACM0 --baud 921600 write_flash -z 0x0 whisper-v1.0.0-merged.bin
+esptool.py --chip esp32s3 --port /dev/ttyACM0 --baud 921600 write_flash -z 0x0 whisper-v1.0.1-merged.bin
 # or, keeping settings:
 esptool.py --chip esp32s3 --port /dev/ttyACM0 --baud 921600 write_flash -z --flash_mode dio --flash_freq 80m --flash_size 8MB \
-  0x0 whisper-v1.0.0-bootloader.bin 0x8000 whisper-v1.0.0-partitions.bin \
-  0xe000 whisper-v1.0.0-boot_app0.bin 0x10000 whisper-v1.0.0-firmware.bin
+  0x0 whisper-v1.0.1-bootloader.bin 0x8000 whisper-v1.0.1-partitions.bin \
+  0xe000 whisper-v1.0.1-boot_app0.bin 0x10000 whisper-v1.0.1-firmware.bin
 ```
 On Windows the port is `COM3` or similar; on macOS `/dev/cu.usbmodem…`. A browser flasher based on esptool-js
 (Chrome/Edge, Web Serial) also works: write the merged image at offset `0x0`.
