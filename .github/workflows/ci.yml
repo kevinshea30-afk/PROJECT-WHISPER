@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    name: Build firmware and run unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+      - name: Install PlatformIO and test dependencies
+        run: |
+          pip install platformio
+          sudo apt-get update
+          sudo apt-get install -y libmbedtls-dev
+      - name: Build firmware (Cardputer-Adv)
+        run: pio run -e cardputer
+      - name: Unit tests on the PC (crypto, framing, protocol, NMEA, geo, ...)
+        run: pio test -e native -v
+      - name: Release images (merged + separate bins, SHA256SUMS)
+        run: tools/make_release.sh out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: whisper-firmware
+          path: out/
