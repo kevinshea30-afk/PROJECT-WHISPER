@@ -1,0 +1,10 @@
+{
+  "name": "whisper_ui",
+  "version": "1.0.0",
+  "description": "Whisper retro terminal UI (renders into a RAM framebuffer)",
+  "frameworks": "*",
+  "platforms": "*",
+  "dependencies": {
+    "whisper_core": "*"
+  }
+}

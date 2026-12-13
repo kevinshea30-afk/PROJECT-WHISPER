@@ -1,0 +1,13 @@
+{
+  "name": "whisper_core",
+  "version": "1.0.0",
+  "description": "Whisper hardware-independent core: crypto, framing, protocol, GPS parsing, geo math, logging formats",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {
+    "flags": [
+      "-Wall",
+      "-Wextra"
+    ]
+  }
+}

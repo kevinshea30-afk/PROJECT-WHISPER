@@ -1,0 +1,10 @@
+# PlatformIO / build output
+.pio/
+.vscode/
+out/
+release-bins/
+
+# Renderer temp output
+*.ppm
+__pycache__/
+.DS_Store
