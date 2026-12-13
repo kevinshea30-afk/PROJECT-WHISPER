@@ -20,10 +20,10 @@ landmark (Grand Canyon Village), not anyone's location.*
 > SX1262's power amplifier. Whisper transmits within seconds of booting (hello and beacons).
 
 > [!NOTE]
-> v1.0.1 compiles cleanly, passes 41 automated tests (crypto, framing, protocol, NMEA, geo and more) and every screen has
-> been rendered and checked. Hardware testing has started: v1.0.0 was flashed on a Cardputer-Adv + Cap LoRa-1262, where it
-> booted but drew the UI in portrait; v1.0.1 fixes that. Radio, GPS, SD and the other features are not confirmed on hardware
-> yet. See [Known limitations](#known-limitations).
+> v1.0.1 is **confirmed working on real hardware**: two Cardputer-Adv + Cap LoRa-1262 units, with display, keyboard,
+> shared key, pairing and encrypted chat over LoRa all working. It also passes 41 automated tests (crypto, framing,
+> protocol, NMEA, geo and more). The original Cardputer + Cap LoRa868 path is not yet tested on hardware.
+> See [Known limitations](#known-limitations).
 
 ## Contents
 * [Features](#features) · [Hardware](#hardware) · [Install](#install) · [First-time setup](#first-time-setup)
@@ -241,9 +241,8 @@ Pinned versions: espressif32 6.9.0 (Arduino core 2.0.17), M5Unified 0.3.1, M5GFX
 The one remaining compiler warning comes from inside RadioLib (a note about USB-CDC debug output) and is harmless.
 
 ## Known limitations
-* **Hardware testing is only beginning.** v1.0.0 booted on a Cardputer-Adv + Cap LoRa-1262 and showed the portrait-display
-  bug fixed in v1.0.1. The radio link, GNSS, keyboard, speaker, SD logging and cap detection still need confirming on
-  devices. Expect further v1.0.x fixes.
+* **Hardware coverage.** v1.0.1 is confirmed on two Cardputer-Adv + Cap LoRa-1262 units. The original Cardputer +
+  Cap LoRa868 path has not been tested on hardware, and long-range performance has not been measured.
 * The self-test checks that the SX1262 answers and measures the noise floor. It can't check the transmit path or the
   antenna; a range test with two units is the real test.
 * The supplied antenna is tuned for 868 MHz; US range will be shorter than in Europe.
