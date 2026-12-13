@@ -27,5 +27,7 @@ cp "$B/firmware.bin"   "$P-firmware.bin"       # 0x10000
   --flash_mode dio --flash_freq 80m --flash_size 8MB \
   0x0 "$P-bootloader.bin" 0x8000 "$P-partitions.bin" 0xe000 "$P-boot_app0.bin" 0x10000 "$P-firmware.bin"
 for f in scripts/flash.sh scripts/flash-via-pi.sh; do [ -f "$f" ] && cp "$f" "$OUT/"; done
-( cd "$OUT" && sha256sum whisper-v"$VER"-*.bin > SHA256SUMS && cat SHA256SUMS )
+( cd "$OUT" && files=(whisper-v"$VER"-*.bin)
+  for s in flash.sh flash-via-pi.sh; do [ -f "$s" ] && files+=("$s"); done
+  sha256sum "${files[@]}" > SHA256SUMS && cat SHA256SUMS )
 echo "Release binaries in $OUT"
